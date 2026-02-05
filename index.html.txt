@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💖 Written in the Stars</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #1b1f3b, #000);
+    overflow: hidden;
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    color: white;
+  }
+
+  /* 🌌 Moving stars */
+  .stars {
+    position: fixed;
+    width: 200%;
+    height: 200%;
+    background: url("https://i.imgur.com/7b1K5yH.png");
+    animation: moveStars 80s linear infinite;
+    opacity: 0.7;
+  }
+
+  @keyframes moveStars {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-500px, 500px); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+  }
+
+  /* 💖 Name styling */
+  .name {
+    font-size: 3em;
+    color: #ffd6ff;
+    text-shadow: 0 0 10px #ff9de2, 0 0 25px #ff4d9d;
+    animation: heartbeat 1.5s infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 1.3em;
+    max-width: 600px;
+  }
+
+  button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 15px;
+    transition: 0.3s;
+  }
+
+  #yes {
+    background: #ff4d9d;
+    color: white;
+  }
+
+  #yes:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 20px #ff4d9d;
+  }
+
+  #no {
+    background: #ccc;
+    color: black;
+    position: absolute;
+  }
+
+  .countdown {
+    margin-top: 20px;
+    font-size: 1.2em;
+    color: #ffd6ff;
+  }
+
+  /* ✨ Sparkles */
+  .sparkle {
+    position: absolute;
+    color: #fff;
+    animation: float 4s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes float {
+    0% {
+      transform: translateY(0) scale(0.5);
+      opacity: 0;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-150px) scale(1);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+  <h1>🌌 Hey <span class="name" id="typedName"></span> 💫</h1>
+
+  <p>
+    Out of billions of stars,  
+    my favorite one is you ⭐
+  </p>
+
+  <p>Will you be my Valentine? 💖</p>
+
+  <button id="yes" onclick="yesClicked()">YES 💕</button>
+  <button id="no" onmouseover="moveNo()">No 🙈</button>
+
+  <div class="countdown" id="countdown"></div>
+</div>
+
+<!-- 🎶 Background Music -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_0fbbf0c84a.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  /* 💕 NAME */
+  const NAME = "dummy";
+  const nameElement = document.getElementById("typedName");
+
+  /* ⌨️ Typing effect */
+  let i = 0;
+  function typeName() {
+    if (i < NAME.length) {
+      nameElement.innerHTML += NAME.charAt(i);
+      i++;
+      setTimeout(typeName, 200);
+    }
+  }
+  typeName();
+
+  /* ✨ Sparkle generator */
+  setInterval(() => {
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+    sparkle.innerHTML = "✨";
+    sparkle.style.left = (50 + Math.random() * 20) + "%";
+    sparkle.style.top = "45%";
+    sparkle.style.fontSize = (12 + Math.random() * 20) + "px";
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 4000);
+  }, 400);
+
+  /* 🎵 Play music after first click */
+  document.body.addEventListener("click", () => {
+    document.getElementById("music").play();
+  }, { once: true });
+
+  /* 🏃 No button escapes */
+  function moveNo() {
+    const noBtn = document.getElementById("no");
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  }
+
+  /* 💖 YES CLICK */
+  function yesClicked() {
+    document.body.innerHTML = `
+      <div style="
+        height:100vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        background:radial-gradient(circle,#ff4d9d,#1b1f3b);
+        color:white;
+        font-family:Comic Sans MS;
+        text-align:center;
+      ">
+        <h1>💫 IT WAS DESTINY 💖</h1>
+        <p style="font-size:1.5em;">
+          ${NAME}, you’re officially my Valentine 🌌
+        </p>
+        <p>Written in the stars ✨</p>
+      </div>
+    `;
+  }
+
+  /* ⏳ COUNTDOWN */
+  const targetDate = new Date("February 14, 2026 00:00:00").getTime();
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+      `⏳ Valentine’s Day in <b>${d}d ${h}h ${m}m ${s}s</b>`;
+  }, 1000);
+</script>
+
+</body>
+</html>
